@@ -132,6 +132,7 @@ body.page-admin{
 .input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(14,165,233,.16)}
 #name,#school{text-transform:uppercase;letter-spacing:1px;font-weight:600}
 #email{font-weight:500;letter-spacing:.3px}
+#mobile{font-weight:600;letter-spacing:2px;font-size:16px}
 select.input{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230284c7' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 16px center}
@@ -220,7 +221,7 @@ select.input:disabled{opacity:.55;cursor:not-allowed;background-color:#f1f5f9}
 .chip b{color:#0f766e}
 .res-bar .btn{width:auto;padding:12px 22px;font-size:14px}
 .table-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--card-b);background:#fff}
-table{width:100%;border-collapse:collapse;min-width:980px;font-size:14px}
+table{width:100%;border-collapse:collapse;min-width:1080px;font-size:14px}
 thead th{position:sticky;top:0;text-align:left;padding:14px;font-size:12px;letter-spacing:1px;text-transform:uppercase;
   background:linear-gradient(90deg,#0f766e,#0369a1,#4f46e5);color:#fff;white-space:nowrap}
 tbody td{padding:12px 14px;border-top:1px solid #e5eef8;vertical-align:middle}
@@ -382,20 +383,27 @@ footer .by img{height:22px;width:auto;border-radius:4px;background:#fff;padding:
         <div class="errmsg"><span id="emailErr">Please enter a valid mail ID (e.g. name@gmail.com).</span> <span class="ml">· ശരിയായ മെയിൽ ഐഡി നൽകുക</span></div>
       </div>
 
+      <div class="field" id="f-mobile">
+        <label for="mobile"><span class="num">4</span>MOBILE NUMBER <span class="req">*</span> <small class="ml">(ഒരു നമ്പറിൽ നിന്ന് ഒരു രജിസ്ട്രേഷൻ മാത്രം)</small></label>
+        <input id="mobile" class="input" type="tel" inputmode="numeric" placeholder="10 digit mobile number" autocomplete="tel-national" maxlength="16" spellcheck="false">
+        <div class="okmsg" id="mobileOk">✓ Valid mobile number</div>
+        <div class="errmsg"><span id="mobileErr">Please enter a valid 10 digit mobile number.</span></div>
+      </div>
+
       <div class="field" id="f-district">
-        <label for="district"><span class="num">4</span><span class="ml">ജില്ല</span>&nbsp;/ DISTRICT <span class="req">*</span></label>
+        <label for="district"><span class="num">5</span><span class="ml">ജില്ല</span>&nbsp;/ DISTRICT <span class="req">*</span></label>
         <select id="district" class="input"><option value="">— SELECT DISTRICT —</option></select>
         <div class="errmsg">Please select your district.</div>
       </div>
 
       <div class="field" id="f-sub">
-        <label for="subdistrict"><span class="num">5</span><span class="ml">ഉപജില്ല</span>&nbsp;/ SUB DISTRICT <span class="req">*</span></label>
+        <label for="subdistrict"><span class="num">6</span><span class="ml">ഉപജില്ല</span>&nbsp;/ SUB DISTRICT <span class="req">*</span></label>
         <select id="subdistrict" class="input" disabled><option value="">— SELECT DISTRICT FIRST —</option></select>
         <div class="errmsg">Please select your sub district.</div>
       </div>
 
       <div class="field" id="f-photo">
-        <label><span class="num">6</span>PHOTO <span class="req">*</span> <small class="ml">(ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക)</small></label>
+        <label><span class="num">7</span>PHOTO <span class="req">*</span> <small class="ml">(ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക)</small></label>
         <label class="drop" id="drop">
           <input id="photo" type="file" accept="image/*">
           <div class="avatar" id="avatar">
@@ -469,7 +477,7 @@ footer .by img{height:22px;width:auto;border-radius:4px;background:#fff;padding:
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Sl No</th><th>Photo</th><th>Name</th><th>School</th><th>Mail ID</th><th>District</th><th>Sub District</th><th>Registered On</th></tr></thead>
+              <thead><tr><th>Sl No</th><th>Photo</th><th>Name</th><th>School</th><th>Mail ID</th><th>Mobile</th><th>District</th><th>Sub District</th><th>Registered On</th></tr></thead>
               <tbody id="tbody"></tbody>
             </table>
           </div>
@@ -536,7 +544,7 @@ footer .by img{height:22px;width:auto;border-radius:4px;background:#fff;padding:
              HTML is hosted on your own website. When the page is opened
              from the Apps Script link itself it is not used.
    ===================================================================== */
-const API_URL = 'https://script.google.com/macros/s/AKfycbx-qHQVbQH6e2AKVey23VtImrwsj3iFS8UMLRI3DEymi_VyxyLngwEp2dzRnJTyW_mc/exec';   // e.g. 'https://script.google.com/macros/s/XXXXXXXX/exec'
+const API_URL = 'https://script.google.com/macros/s/AKfycbyChWWyd2HDK7tcUpQA3rM-6_fzSDzki6ambbCHNTnW_xDBZNJw09mI84qfoKq8w1EE/exec';   // e.g. 'https://script.google.com/macros/s/XXXXXXXX/exec'
 const EVENT = {
   ml:    '65-ാമത് കേരള സ്കൂൾ കലോത്സവം · എറണാകുളം',
   short: 'സംസ്ഥാന സ്കൂൾ കലോത്സവം 2027',
@@ -695,6 +703,44 @@ function initRegister(){
   });
   email.addEventListener('blur', () => { email.value = email.value.trim().toLowerCase(); if (email.value) checkEmail(true); });
 
+  // Mobile number: 10 digits, one registration per number
+  const mobile = $('mobile'), fMob = $('f-mobile');
+  const MOB_RE = /^[6-9]\d{9}$/;
+  const DUP_MSG = 'ഈ മൊബൈൽ നമ്പറിൽ നിന്ന് ഇതിനകം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട് · This mobile number is already registered.';
+  let mobileTaken = '';                              // number the server said is already used
+  function mobileProblem(v){
+    if (!v) return 'Mobile number is required.';
+    if (v.length !== 10) return 'Mobile number must have 10 digits (' + v.length + ' typed).';
+    if (!MOB_RE.test(v)) return 'Mobile number must start with 6, 7, 8 or 9.';
+    if (v === mobileTaken) return DUP_MSG;
+    return '';
+  }
+  function checkMobile(show){
+    const p = mobileProblem(mobile.value);
+    $('mobileErr').textContent = p;
+    fMob.classList.toggle('valid', !p);
+    if (show) fMob.classList.toggle('invalid', !!p); else if (!p) fMob.classList.remove('invalid');
+    return !p;
+  }
+  let mobSeq = 0;
+  function serverCheckMobile(){
+    const v = mobile.value; if (!MOB_RE.test(v) || !(IN_GAS || API_URL)) return;
+    const seq = ++mobSeq;
+    gs('checkMobile', v).then(res => {
+      if (seq !== mobSeq || mobile.value !== v) return;
+      if (res && res.exists) { mobileTaken = v; checkMobile(true); }
+    }).catch(() => {});
+  }
+  mobile.addEventListener('input', () => {
+    let d = mobile.value.replace(/^\s*\+\s*9\s*1/, '').replace(/\D/g, '');   // remove +91 country code
+    if (d.length > 10 && d.indexOf('91') === 0) d = d.slice(2);          // pasted 91XXXXXXXXXX
+    d = d.replace(/^0+/, '').slice(0, 10);                                // leading 0
+    if (d !== mobile.value) mobile.value = d;
+    checkMobile(fMob.classList.contains('invalid'));
+    if (d.length === 10) { checkMobile(true); serverCheckMobile(); }
+  });
+  mobile.addEventListener('blur', () => { if (mobile.value) { checkMobile(true); serverCheckMobile(); } });
+
   let photoData = '';
   const photo = $('photo'), drop = $('drop');
   async function takeFile(file){
@@ -724,6 +770,7 @@ function initRegister(){
       name: name.value.trim().replace(/\s+/g, ' '),
       school: school.value.trim().replace(/\s+/g, ' '),
       email: email.value,
+      mobile: mobile.value,
       district: $('district').value,
       subdistrict: $('subdistrict').value,
       photo: photoData
@@ -732,6 +779,7 @@ function initRegister(){
       ['f-name', /^[A-Z][A-Z .]*$/.test(data.name)],
       ['f-school', data.school.length >= 3 && SCHOOL_RE.test(data.school)],
       ['f-email', checkEmail(true)],
+      ['f-mobile', checkMobile(true)],
       ['f-district', !!data.district],
       ['f-sub', !!data.subdistrict],
       ['f-photo', !!data.photo]
@@ -749,11 +797,15 @@ function initRegister(){
     try {
       await gs('submitRegistration', data);
       $('sName').textContent = data.name;
-      $('sMeta').innerHTML = esc(data.school) + '<br>' + esc(data.email) + '<br>' + esc(data.subdistrict) + ', ' + esc(data.district);
+      $('sMeta').innerHTML = esc(data.school) + '<br>' + esc(data.email) + ' · ' + esc(data.mobile) + '<br>' + esc(data.subdistrict) + ', ' + esc(data.district);
       $('overlay').classList.add('show');
       confetti();
     } catch (err) {
       if (err && String(err.message || err).indexOf('REG_CLOSED') !== -1) { showOpen(false); window.scrollTo({top:0, behavior:'smooth'}); return; }
+      if (err && String(err.message || err).indexOf('DUPLICATE_MOBILE') !== -1) {
+        mobileTaken = data.mobile; checkMobile(true);
+        fMob.scrollIntoView({behavior:'smooth', block:'center'}); toast(DUP_MSG); return;
+      }
       toast((err && err.message) ? String(err.message).replace(/^Error:\s*/, '') : 'Submission failed. Please try again.');
     } finally {
       setLoading(btn, false, 'SUBMIT REGISTRATION');
@@ -763,6 +815,7 @@ function initRegister(){
   $('againBtn').addEventListener('click', () => {
     $('regForm').reset(); photoData = '';
     $('f-email').classList.remove('valid', 'invalid');
+    $('f-mobile').classList.remove('valid', 'invalid');
     $('subdistrict').disabled = true; fillSelect($('subdistrict'), [], '— SELECT DISTRICT FIRST —');
     $('avatar').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
     $('photoT1').textContent = 'Tap to upload your photo';
@@ -881,7 +934,7 @@ function initAdmin(){
       '<span class="chip">Total: <b>' + lastRows.length + '</b></span>';
     $('xlsBtn').disabled = !lastRows.length; $('pdfListBtn').disabled = !lastRows.length; $('posterBtn').disabled = !lastRows.length;
     if (!lastRows.length) {
-      $('tbody').innerHTML = '<tr><td colspan="8" class="empty ml">' + (lastS === 'ALL' ? 'ഈ ജില്ലയിൽ' : 'ഈ ഉപജില്ലയിൽ') + ' നിന്ന് ഇതുവരെ രജിസ്ട്രേഷൻ ഇല്ല.</td></tr>';
+      $('tbody').innerHTML = '<tr><td colspan="9" class="empty ml">' + (lastS === 'ALL' ? 'ഈ ജില്ലയിൽ' : 'ഈ ഉപജില്ലയിൽ') + ' നിന്ന് ഇതുവരെ രജിസ്ട്രേഷൻ ഇല്ല.</td></tr>';
       return;
     }
     $('tbody').innerHTML = lastRows.map((r, i) => {
@@ -890,17 +943,17 @@ function initAdmin(){
         ? '<a href="' + esc(r.photo) + '" target="_blank" rel="noopener"><img class="thumb" loading="lazy" src="https://drive.google.com/thumbnail?id=' + id + '&sz=w120" alt=""></a>'
         : (r.photo ? '<a class="plink" href="' + esc(r.photo) + '" target="_blank">View</a>' : '—');
       return '<tr style="animation-delay:' + Math.min(i*0.03, .6) + 's"><td>' + (i+1) + '</td><td>' + img + '</td><td class="nm">' + esc(r.name) +
-        '</td><td class="sc">' + esc(r.school) + '</td><td class="em">' + (r.email ? '<a class="plink" style="font-size:13px" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : '—') + '</td><td>' + esc(r.district) + '</td><td>' + esc(r.subdistrict) + '</td><td>' + esc(r.timestamp) + '</td></tr>';
+        '</td><td class="sc">' + esc(r.school) + '</td><td class="em">' + (r.email ? '<a class="plink" style="font-size:13px" href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a>' : '—') + '</td><td style="white-space:nowrap">' + (r.mobile ? '<a class="plink" style="font-size:13px" href="tel:' + esc(r.mobile) + '">' + esc(r.mobile) + '</a>' : '—') + '</td><td>' + esc(r.district) + '</td><td>' + esc(r.subdistrict) + '</td><td>' + esc(r.timestamp) + '</td></tr>';
     }).join('');
   }
 
   $('xlsBtn').addEventListener('click', async () => {
     if (!lastRows.length) return;
     try { await loadXlsx(); } catch (e) { toast('Excel library failed to load. Check your internet connection.'); return; }
-    const aoa = [['Sl No','Name','School','Official Mail ID','District','Sub District','Registered On','Photo URL']]
-      .concat(lastRows.map((r, i) => [i+1, r.name, r.school, r.email, r.district, r.subdistrict, r.timestamp, r.photo]));
+    const aoa = [['Sl No','Name','School','Official Mail ID','Mobile','District','Sub District','Registered On','Photo URL']]
+      .concat(lastRows.map((r, i) => [i+1, r.name, r.school, r.email, r.mobile, r.district, r.subdistrict, r.timestamp, r.photo]));
     const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{wch:7},{wch:30},{wch:42},{wch:34},{wch:22},{wch:22},{wch:22},{wch:60}];
+    ws['!cols'] = [{wch:7},{wch:30},{wch:42},{wch:34},{wch:14},{wch:22},{wch:22},{wch:22},{wch:60}];
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
     const fname = ('KATF_Reception_' + lastD + '_' + (lastS === 'ALL' ? 'ALL' : lastS)).replace(/[^\w-]+/g, '_') + '.xlsx';
@@ -930,13 +983,14 @@ function initAdmin(){
     const W = 1240, H = 1754, M = 60;                       // A4 @150dpi
     const ML = '"Noto Sans Malayalam", Poppins, sans-serif', EN = 'Poppins, "Noto Sans Malayalam", sans-serif';
     const cols = [
-      {t:'Sl No', w:56,  a:'center', get:(r, i) => String(i + 1)},
-      {t:'Name', w:200, get:r => r.name, f:EN, b:700},
-      {t:'School', w:240, get:r => r.school, f:EN, b:600},
-      {t:'Mail ID', w:220, get:r => r.email, f:EN, b:500},
-      {t:'District', w:150, get:r => r.district, f:EN, b:500},
-      {t:'Sub District', w:130, get:r => r.subdistrict, f:EN, b:500},
-      {t:'Signature', w:124, get:() => ''}
+      {t:'Sl No', w:46,  a:'center', get:(r, i) => String(i + 1)},
+      {t:'Name', w:180, get:r => r.name, f:EN, b:700},
+      {t:'School', w:215, get:r => r.school, f:EN, b:600},
+      {t:'Mail ID', w:200, get:r => r.email, f:EN, b:500},
+      {t:'Mobile', w:120, a:'center', get:r => r.mobile, f:EN, b:600},
+      {t:'District', w:135, get:r => r.district, f:EN, b:500},
+      {t:'Sub District', w:120, get:r => r.subdistrict, f:EN, b:500},
+      {t:'Signature', w:104, get:() => ''}
     ];
     const TW = cols.reduce((a, c) => a + c.w, 0), X0 = (W - TW) / 2;
     const HEAD = 215, TH = 52, RH = 66, FOOT = 70;
